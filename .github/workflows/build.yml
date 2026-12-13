@@ -15,6 +15,11 @@ jobs:
           DIR=$(dirname "$(find work -name settings.gradle | head -n 1)")
           echo "PROJECT=$DIR" >> "$GITHUB_ENV"
 
+      - name: Fix missing permission
+        run: |
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET"/>|&<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>|' "$PROJECT/app/src/main/AndroidManifest.xml"
+          grep ACCESS_NETWORK_STATE "$PROJECT/app/src/main/AndroidManifest.xml"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
